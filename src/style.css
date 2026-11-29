@@ -162,6 +162,34 @@ body.seq .bg-video { display: none; }
 .lots__list li:nth-child(2) .stamp { transform: rotate(4deg); }
 .lots__list li:nth-child(3) .stamp { transform: rotate(-2deg); }
 
+/* clean-cup: heading left, four numbered steps right */
+.cleancup { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(40px, 7vw, 120px); background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.cleancup__head h2 { font-size: clamp(35px, 4.3vw, 69px); }
+.cleancup__head p { margin-top: 24px; color: var(--muted); max-width: 30em; }
+.cleancup__steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; align-content: start; }
+.cleancup__steps li { counter-increment: step; display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 18px; row-gap: 6px; padding: 22px 0; border-top: 1px solid var(--line); }
+.cleancup__steps li:last-child { border-bottom: 1px solid var(--line); }
+.cleancup__steps li::before { content: "0" counter(step); grid-row: span 2; font: 700 27px/1 var(--font-head); color: var(--accent-2); }
+.cleancup__steps b { font: 600 clamp(20px, 1.6vw, 25px)/1.15 var(--font-head); letter-spacing: -.02em; }
+.cleancup__steps span { color: var(--muted); font-size: 15px; }
+
+/* pricing: three tiers and the founding-roaster offer */
+.pricing { background: var(--bg); }
+.pricing__head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 100px); align-items: end; }
+.pricing__head h2 { font-size: clamp(35px, 4.3vw, 69px); }
+.pricing__head p { color: var(--muted); }
+.tiers { list-style: none; margin: clamp(48px, 7vh, 80px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tiers li { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: clamp(22px, 2.6vw, 34px); display: grid; gap: 12px; align-content: start; }
+.tiers li.is-main { border-color: var(--accent); }
+.tiers h3 { font-size: clamp(20px, 1.7vw, 26px); }
+.tiers__price { font: 700 clamp(36px, 3.4vw, 54px)/1 var(--font-head); letter-spacing: -.03em; color: var(--text); }
+.tiers__price small { font-size: .42em; font-weight: 600; color: var(--muted); margin-left: 4px; letter-spacing: 0; }
+.tiers li p:last-child { color: var(--muted); font-size: 15px; }
+.founding { margin-top: 16px; border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 6px; padding: clamp(22px, 2.6vw, 34px); display: grid; gap: 14px; background: rgba(23,21,19,.6); }
+.founding h3 { font-size: clamp(22px, 1.9vw, 29px); }
+.founding p { color: var(--muted); max-width: 52em; }
+.founding .btn { justify-self: start; margin-top: 6px; }
+
 /* origin: full-bleed image beside the text */
 .origin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--surface); }
 .origin__media { position: relative; min-height: 100%; }
@@ -272,7 +300,7 @@ details p { color: var(--muted); padding: 0 0 22px; max-width: 40em; }
   .figures, .specrow, .route { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
   .figures div:nth-child(3) { padding-left: 0; border-left: 0; }
   .route li { padding-right: 16px; }
-  .trade, .markets, .coffee__intro, .origin, .terms, .export, .faq, .contact__grid { grid-template-columns: minmax(0, 1fr); }
+  .trade, .markets, .coffee__intro, .cleancup, .pricing__head, .tiers, .origin, .terms, .export, .faq, .contact__grid { grid-template-columns: minmax(0, 1fr); }
   .trade__ask { grid-column: auto; margin-top: -12px; }
   .origin__media { height: 56vh; min-height: 0; }
   .origin__body { padding: 72px var(--gutter); }

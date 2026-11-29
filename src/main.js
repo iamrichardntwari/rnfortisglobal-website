@@ -139,7 +139,7 @@ if (!REDUCED) {
       .to(b, { opacity: 1, duration: 0.5 })
       .to(b, { opacity: i === 4 ? 1 : 0, y: i === 4 ? 0 : -40, ease: "power1.in", duration: 0.25 });
   });
-  const targets = ".impact__line, .impact__sub, .trade__head, .activities li, .trade__ask, .markets__head, .markets__body, .coffee__intro, .specrow, .lots, .origin__body > *, .shipping__title, .route li, .terms > *, .export > *, .world__report, .faq h2, .faq__list, .contact__text, .form";
+  const targets = ".impact__line, .impact__sub, .trade__head, .activities li, .trade__ask, .markets__head, .markets__body, .coffee__intro, .specrow, .lots, .cleancup__head, .cleancup__steps li, .pricing__head, .tiers li, .founding, .origin__body > *, .shipping__title, .route li, .terms > *, .export > *, .world__report, .faq h2, .faq__list, .contact__text, .form";
   gsap.utils.toArray(targets).forEach((el) => {
     el.classList.add("reveal");
     gsap.to(el, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
@@ -167,7 +167,7 @@ if (shipVid) {
 
 // ---------- lot and export links prefill the form ----------
 const vol = document.getElementById("f-volume");
-document.querySelectorAll("[data-lot]").forEach((a) => a.addEventListener("click", () => { vol.value = "Coffee lot " + a.dataset.lot + ", one full container"; }));
+document.querySelectorAll("[data-lot]").forEach((a) => a.addEventListener("click", () => { vol.value = "Coffee lot " + a.dataset.lot + ": samples and pricing"; }));
 document.querySelectorAll("[data-prefill]").forEach((a) => a.addEventListener("click", () => { if (!vol.value) vol.value = a.dataset.prefill; }));
 
 // ---------- enquiry form: delivered to the info inbox by Web3Forms ----------
